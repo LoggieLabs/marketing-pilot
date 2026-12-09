@@ -23,17 +23,19 @@ export function PrivacyPage() {
 
         <h2 className="text-xl font-semibold text-white pt-6">This website</h2>
         <p>
-          If you fill in the email form, your submission is encrypted in your browser before it is
-          sent. Our server stores the ciphertext and cannot read it — the database has no plaintext
-          column, so this is structural rather than a promise. Only an offline key on a machine that
-          is not connected to this site can open it.
+          If you fill in the email form, what you typed — your email address and your optional
+          message — is sent over an encrypted connection (TLS) to this site, which forwards it to
+          our inbox as an email through Resend, an email delivery provider. This site stores no
+          submission database; the copies that exist are the email in our mailbox and whatever
+          Resend retains under its own retention policy, and like any email both are in readable
+          form.
         </p>
-        <p>Alongside the ciphertext the server records:</p>
+        <p>The only other thing the form path touches:</p>
         <ul className="list-disc list-inside space-y-2 text-gray-400">
-          <li>a submission id computed in your browser, which the server only shape-checks</li>
-          <li>the time it arrived</li>
-          <li>a salted SHA-256 hash of your IP address — not the address itself</li>
-          <li>your browser's user-agent and referring page</li>
+          <li>
+            a salted SHA-256 hash of your IP address — not the address itself — kept for a few
+            minutes as a rate-limit counter, and stored nowhere else
+          </li>
         </ul>
         <p className="text-gray-400">
           There is no analytics script, no advertising pixel, no session recording and no

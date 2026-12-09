@@ -1,24 +1,22 @@
 import { useState } from 'react';
 import { Check, Loader2 } from 'lucide-react';
-import { submitRequestAccess, type RequestFormData } from '../lib/requestAccess';
+import { submitContact } from '../lib/submitContact';
 
 /**
  * The mailing-list form.
  *
- * It is also the smallest working demonstration of the product's thesis: what
- * you type is encrypted in your browser, the server stores ciphertext it cannot
- * read, and only an offline key on a laptop that is not connected to this site
- * can open it. The schema has no plaintext column — that is structural, not a
- * promise.
+ * It posts to this site's own /api/contact function, which forwards the
+ * submission to our inbox by email. It does NOT claim client-side encryption
+ * any more — the encrypted intake path never worked in the deployed bundle and
+ * was replaced in December 2026. Every string here must stay honest about
+ * that: no "encrypt" wording anywhere on this form.
  *
- * The submit button's string, "Encrypting & Submitting…", is kept verbatim from
- * the previous build. It is the most honest sentence on the old site and it is
- * literally true.
+ * Fail-closed: on any error the form says nothing was sent, and nothing was.
  */
 export function IntakeForm({ onSuccess }: { onSuccess?: () => void } = {}) {
   const [email, setEmail] = useState('');
   const [note, setNote] = useState('');
-  // Bot bait. A real person never fills this in; the Worker rejects any
+  // Bot bait. A real person never fills this in; the function rejects any
   // submission that carries a value.
   const [trap, setTrap] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -30,19 +28,8 @@ export function IntakeForm({ onSuccess }: { onSuccess?: () => void } = {}) {
     setIsSubmitting(true);
     setSubmitError(null);
 
-    // The wire shape is unchanged so the Worker and the offline decrypt tooling
-    // keep working; the fields this form no longer asks for are simply empty.
-    const payload: RequestFormData = {
-      email,
-      company: '',
-      system: '',
-      useCase: note,
-      timeline: '',
-      compliance: [],
-    };
-
     try {
-      const result = await submitRequestAccess(payload, 'request_access', trap);
+      const result = await submitContact({ email, note }, trap);
       if (result.ok) {
         setIsSubmitted(true);
         onSuccess?.();
@@ -65,12 +52,11 @@ export function IntakeForm({ onSuccess }: { onSuccess?: () => void } = {}) {
       <div className="card-material rounded-xl p-6">
         <p className="flex items-center gap-2.5 text-green-400 font-medium">
           <Check className="w-5 h-5 shrink-0" aria-hidden="true" />
-          Encrypted and sent.
+          Sent.
         </p>
         <p className="mt-3 text-sm text-gray-400 leading-relaxed">
           We'll write when mainnet opens. Nothing else — there is no newsletter.
         </p>
-        <p className="mono text-2xs text-gray-400 mt-4">loggie.intake.v1</p>
       </div>
     );
   }
@@ -127,20 +113,18 @@ export function IntakeForm({ onSuccess }: { onSuccess?: () => void } = {}) {
       <button
         type="submit"
         disabled={isSubmitting || !email}
-        title="Your message is encrypted in your browser before it is sent. Our server stores the ciphertext and cannot read it."
+        title="Sent to our inbox by email. We read it, we don't add you to anything."
         className="btn-primary w-full mt-6 py-3 inline-flex items-center justify-center gap-2"
       >
         {isSubmitting ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-            Encrypting &amp; Submitting…
+            Sending…
           </>
         ) : (
-          'Encrypt and send'
+          'Send'
         )}
       </button>
-
-      <p className="mono text-2xs text-gray-400 mt-4">loggie.intake.v1</p>
     </form>
   );
 }

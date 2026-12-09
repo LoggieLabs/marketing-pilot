@@ -168,10 +168,25 @@ Carried from the ecosystem review. Each one is a real choice, not a to-do.
    processed, the honeypot is enforced, per-IP rate limiting added behind an
    `INTAKE_RATE` KV binding), but `wrangler.toml` still carries
    `database_id = "local"`. Decide whether that function is retired or wired up.
-3. **`@omnituum/secure-intake-client` arrives without its `dist/`.** The
-   encryptor is therefore loaded lazily at submit time; when it cannot load, the
-   form reports that and **sends nothing**. There is no plaintext fallback and
-   there must never be one. Fix the dependency to restore the form.
+3. **The encrypted intake path is retired from the form (December 2026,
+   IR-109).** The lazy `@vite-ignore` import of
+   `@omnituum/secure-intake-client` left a bare specifier the browser can
+   never resolve — so the deployed form had never worked: it failed closed on
+   every submit, regardless of whether the installed dependency carried its
+   `dist/` (a copy prepared by pnpm's store does; a copy installed with
+   lifecycle scripts ignored doesn't). Nathan's call (2026-12-08): the form
+   now posts to `functions/api/contact.ts`, which forwards one email via
+   Resend. Deploy needs, in Cloudflare Pages: `RESEND_API_KEY`,
+   `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (verified sender) — and the
+   `INTAKE_RATE` KV binding plus `INTAKE_IP_SALT`, without which the function
+   refuses to send (503, IR-109 review). `ALLOWED_ORIGINS` is checklist-level
+   (a browser/CSRF control only; requests without an Origin header pass). All "encrypted in your browser" claims
+   for the form were removed from the section, the form and the privacy page.
+   The encrypted path's code (`lib/requestAccess.ts`, `lib/env.ts`,
+   `functions/api/intake.ts`, the git dependency and its
+   `onlyBuiltDependencies` entry) stays in the tree, unused, pending a
+   decision on reviving it with a provenance-verified artifact (INC-02 holds
+   its lifecycle-script build) or removing it.
 4. **`/status` needs a named owner and a cadence.** It currently names a mailbox.
 5. **Screenshots.** Three sections are marked in comments as wanting a real
    capture of the app (Files panel, the certificate export, the verifier). They
