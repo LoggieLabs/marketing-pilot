@@ -3,9 +3,11 @@ import { SectionHeading, StatusStrip, Evidence } from './shared/Proof';
 import { IntakeForm } from './IntakeForm';
 
 /**
- * The last section. It catches the large fraction of readers who cannot or will
- * not install a wallet today. The form is a plain email relay — it makes no
- * encryption claim, and its copy must never drift back into one.
+ * The last section, and the site's general contact point: business inquiries,
+ * partnerships, prospective customers, technology questions — and mainnet
+ * updates as one reason among them, not the headline. The form is a plain
+ * email relay — it makes no encryption claim, and its copy must never drift
+ * back into one.
  *
  * The page closes on the same status strip it opened with, verbatim. If the
  * strip ever reads differently in the two places, one of them is lying.
@@ -15,10 +17,12 @@ export function StayInTouchSection() {
     <SectionWrapper id="stay-in-touch" className="bg-loggie-void">
       <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
         <div>
-          <SectionHeading eyebrow="STAY IN TOUCH">Tell us where to find you when mainnet opens.</SectionHeading>
+          <SectionHeading eyebrow="CONNECT">Let's connect.</SectionHeading>
 
           <p className="mt-6 text-lg text-gray-300 leading-relaxed max-w-2xl">
-            One field: your email. Everything else is optional.
+            Interested in Loggie for your work, exploring a partnership, curious about the
+            technology — or just want to hear when mainnet opens? One field: your email.
+            Everything else is optional.
           </p>
 
           <p className="mt-5 text-base text-gray-400 leading-relaxed max-w-2xl">

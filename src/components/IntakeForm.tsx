@@ -55,7 +55,8 @@ export function IntakeForm({ onSuccess }: { onSuccess?: () => void } = {}) {
           Sent.
         </p>
         <p className="mt-3 text-sm text-gray-400 leading-relaxed">
-          We'll write when mainnet opens. Nothing else — there is no newsletter.
+          We read everything that comes in and reply when there's something to answer. If you
+          asked about mainnet, we'll write when it opens. No list, no newsletter.
         </p>
       </div>
     );

@@ -86,21 +86,28 @@ export function HeroSection() {
             </a>
           </div>
 
-          {/* The form CTA. Most readers can't or won't install a wallet today
-              (README, open decision 1); this hands them the no-friction path
-              without competing with the two real buttons. No encryption claim
-              here — the form is a plain email relay (IR-109). */}
-          <p className="mt-5 text-base text-gray-400">
-            Not ready to open an inbox?{' '}
+          {/* The contact CTA. Prominent on purpose (Nathan, 2026-12-09):
+              business inquiries, partnerships and prospective customers are
+              first-class reasons to reach out, not an afterthought. It links
+              to the contact form, which is a plain email relay — never put an
+              encryption claim here (IR-109). */}
+          <div className="mt-10 max-w-2xl rounded-xl border border-gray-800 bg-white/[0.02] p-6">
+            <p className="text-xl font-semibold text-white">Let's connect.</p>
+            <p className="mt-2 text-base text-gray-300 leading-relaxed">
+              Interested in Loggie, exploring a partnership, or have questions about the
+              technology? We'd love to hear from you.
+            </p>
             <a
               href="#stay-in-touch"
-              className="text-gray-200 hover:text-white underline underline-offset-4
-                         decoration-gray-600 hover:decoration-gray-400 transition-colors"
+              className="mt-5 px-7 py-3 inline-flex items-center justify-center gap-2
+                         w-full sm:w-auto font-medium rounded-lg text-base transition-colors
+                         text-loggie-purple border border-loggie-purple/60
+                         hover:border-loggie-purple hover:text-white hover:bg-loggie-purple/10"
             >
-              Tell us where to find you when mainnet opens
+              Connect with us
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
-            .
-          </p>
+          </div>
 
           <p className="mt-8 text-sm text-gray-400 leading-relaxed max-w-2xl">
             Everything private is encrypted on your own device before it leaves it. Opening it again
