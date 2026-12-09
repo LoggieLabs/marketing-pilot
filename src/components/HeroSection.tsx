@@ -86,6 +86,22 @@ export function HeroSection() {
             </a>
           </div>
 
+          {/* The form CTA. Most readers can't or won't install a wallet today
+              (README, open decision 1); this hands them the no-friction path
+              without competing with the two real buttons. No encryption claim
+              here — the form is a plain email relay (IR-109). */}
+          <p className="mt-5 text-base text-gray-400">
+            Not ready to open an inbox?{' '}
+            <a
+              href="#stay-in-touch"
+              className="text-gray-200 hover:text-white underline underline-offset-4
+                         decoration-gray-600 hover:decoration-gray-400 transition-colors"
+            >
+              Tell us where to find you when mainnet opens
+            </a>
+            .
+          </p>
+
           <p className="mt-8 text-sm text-gray-400 leading-relaxed max-w-2xl">
             Everything private is encrypted on your own device before it leaves it. Opening it again
             needs the bytes and your keys — not a company, not a server, not even a network.
